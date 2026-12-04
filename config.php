@@ -1,20 +1,17 @@
 <?php
-
-if (file_exists(__DIR__ . "/config.local.php")) {
-    require __DIR__ . "/config.local.php";
-} else {
-    $host = getenv("DB_HOST");
-    $username = getenv("DB_USER");
-    $password = getenv("DB_PASSWORD");
-    $database = getenv("DB_NAME");
+/* Database credentials. Assuming you are running MySQL
+server with default setting (user 'root' with no password) */
+define('DB_SERVER', 'mysql-193c2dec-jordynchrissy.f.aivencloud.com');
+define('DB_USERNAME', 'avnadmin');
+define('DB_PASSWORD', 'AVNS_br7NgQfvyh8Wnoqunou');
+define('DB_NAME', 'employee_crud');
+define('DB_PORT', '25298');
+ 
+/* Attempt to connect to MySQL database */
+$link = mysqli_connect(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME, DB_PORT);
+ 
+// Check connection
+if($link === false){
+    die("ERROR: Could not connect. " . mysqli_connect_error());
 }
-
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-
-try {
-    $link = mysqli_connect($host, $username, $password, $database);
-    mysqli_set_charset($link, "utf8mb4");
-} catch (mysqli_sql_exception $e) {
-    http_response_code(500);
-    exit("Database connection failed.");
-}
+?>
